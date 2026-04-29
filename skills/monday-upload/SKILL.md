@@ -8,13 +8,61 @@ description: Upload files (images, PDFs, docs, videos, zips) to Monday.com items
 Uploads any file to Monday.com via the REST file endpoint (multipart/form-data).
 The Monday MCP server cannot do this, so this skill is the only path.
 
-## Prerequisites
+## STEP 1 — Verify the API token is set (do this BEFORE attempting upload)
 
-- Env var `MONDAY_API_TOKEN` must be set in the user's shell.
-- If missing, ask the user for it and remind them to add `export MONDAY_API_TOKEN="..."` to `~/.zshrc`, `~/.bashrc`, or set it in PowerShell with `$env:MONDAY_API_TOKEN="..."`.
-- `bash` must be available (Git Bash on Windows works fine).
+The script depends on the `MONDAY_API_TOKEN` environment variable. **Check it first** by running:
 
-## Two upload targets
+```bash
+bash -c 'echo "len=${#MONDAY_API_TOKEN}"'
+```
+
+If the length is `0`, the token is not set. **Stop and walk the user through first-time setup** using the section below. Do not attempt the upload until the token is confirmed present.
+
+### First-time setup — guide the user through these steps
+
+Tell the user (verbatim is fine):
+
+> To use this skill, you need a Monday.com personal API token. It's a one-time setup. Here's how:
+>
+> **1. Get your token from Monday.com**
+> - Open https://monday.com and log in.
+> - Click your avatar (top-right corner).
+> - Click **Developers** → **My Access Tokens** → **Show** (or **Generate**).
+> - Copy the token (starts with `eyJ...`).
+>
+> **2. Set it as a persistent environment variable**
+>
+> Pick the command for your OS:
+>
+> **macOS (zsh — default shell):**
+> ```bash
+> echo 'export MONDAY_API_TOKEN="<paste_token_here>"' >> ~/.zshrc
+> source ~/.zshrc
+> ```
+>
+> **macOS / Linux (bash):**
+> ```bash
+> echo 'export MONDAY_API_TOKEN="<paste_token_here>"' >> ~/.bashrc
+> source ~/.bashrc
+> ```
+>
+> **Windows (PowerShell — run as your user, not admin):**
+> ```powershell
+> [System.Environment]::SetEnvironmentVariable('MONDAY_API_TOKEN','<paste_token_here>','User')
+> ```
+> Then close and reopen the terminal.
+>
+> **3. Restart Claude Code** so it picks up the new env var.
+>
+> **4. Tell me to retry the upload.**
+>
+> Note: never paste the token directly into the chat — it ends up in transcripts. Setting it as an env var keeps it private to your machine.
+
+After the user confirms they've done this, re-check with the same `echo "len=${#MONDAY_API_TOKEN}"` command. If still 0, ask them whether they restarted the terminal/Claude Code session.
+
+## STEP 2 — Run the upload
+
+Two targets are supported.
 
 **Files column on an item:**
 ```
@@ -40,6 +88,8 @@ Echo back the returned asset ID from the JSON response and the item/update URL s
 
 ## Troubleshooting
 
-- **401 Unauthorized** — token missing or wrong, check `echo $MONDAY_API_TOKEN`.
+- **`MONDAY_API_TOKEN not set`** — go back to Step 1 and walk the user through setup again. Most often the user set the env var but did not restart Claude Code or open a fresh terminal.
+- **401 Unauthorized** — token is set but invalid or revoked. User should regenerate at Monday → avatar → Developers → My Access Tokens.
 - **File too large** — confirm it is under 500 MB.
 - **Empty response** — verify item/update/column IDs by searching first via the Monday MCP.
+- **Token leaked in chat** — instruct the user to revoke the exposed token at Monday → Developers → My Access Tokens, generate a fresh one, and follow Step 1's env-var route this time.

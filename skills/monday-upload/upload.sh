@@ -6,7 +6,16 @@ set -e
 
 if [ -z "$MONDAY_API_TOKEN" ]; then
   echo "ERROR: MONDAY_API_TOKEN environment variable is not set." >&2
-  echo "Add: export MONDAY_API_TOKEN=\"<your_token>\" to ~/.zshrc or ~/.bashrc" >&2
+  echo "" >&2
+  echo "First-time setup (one-time):" >&2
+  echo "  1. Get a token: monday.com → avatar → Developers → My Access Tokens → Show" >&2
+  echo "  2. Set it persistently:" >&2
+  echo "     macOS (zsh):   echo 'export MONDAY_API_TOKEN=\"<token>\"' >> ~/.zshrc && source ~/.zshrc" >&2
+  echo "     Linux (bash):  echo 'export MONDAY_API_TOKEN=\"<token>\"' >> ~/.bashrc && source ~/.bashrc" >&2
+  echo "     Windows (PS):  [System.Environment]::SetEnvironmentVariable('MONDAY_API_TOKEN','<token>','User')" >&2
+  echo "  3. Restart Claude Code, then retry." >&2
+  echo "" >&2
+  echo "See SKILL.md for the full walk-through." >&2
   exit 1
 fi
 
