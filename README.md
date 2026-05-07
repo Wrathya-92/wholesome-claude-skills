@@ -9,6 +9,7 @@ Skills extend Claude Code with reusable workflows the model auto-invokes when yo
 | Skill | What it does |
 |---|---|
 | [`monday-upload`](skills/monday-upload/SKILL.md) | Upload files (images, PDFs, docs) to Monday.com items or update threads — fills the gap left by the Monday MCP, which cannot do multipart uploads. |
+| [`accounting-audit`](skills/accounting-audit/SKILL.md) | Read-only auditor for Wholesome Story's Odoo accounting state. On-demand recipes for settlement reconciliation gaps, chart-of-accounts hygiene, BOM cost integrity, ad-spend miscategorization, and per-channel margin comparability. Wraps the Odoo MCP / XML-RPC. |
 
 ## Install
 
