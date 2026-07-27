@@ -61,7 +61,7 @@ Vendor-specific patterns for parsing PDF/image receipts into structured PO data.
   Show the rate found ("Using JPY rate from {date}: {rate}") and proceed. Only stop to ask the user if no rate exists for that date OR the most-recent rate is >7 days stale relative to the invoice date.
 - Item names typically include "Soilon", "Tea Bag", "String", "Tag"
 - May be bundled or split across multiple line items
-- Remember Yamanaka has two partner records in Odoo: **id 867 is canonical**, id 874199 is the duplicate to avoid — see `vendor-anti-duplicate.md`.
+- Yamanaka now has exactly **one** partner record: **id 874199** (the two were merged 2026-07-23; id 867 no longer exists) — see `vendor-anti-duplicate.md`.
 
 ### Nutraself
 

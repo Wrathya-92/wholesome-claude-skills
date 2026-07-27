@@ -8,9 +8,10 @@ Taka has a history of pressing Enter on Odoo's vendor field before the existing-
 
 **Known incidents:**
 
-1. **Yamanaka duplicate vendor (pre-2026-05-15).**
-   - Yamanaka ind Co LTD ヤマナカグループ (id 867, Japan, has the active draft PO) — **canonical, use this one**.
-   - Yamanaka (id 874199, supplier_rank 1, empty record) — **duplicate, archive when safe to do so**.
+1. **Yamanaka duplicate vendor — RESOLVED 2026-07-23. The two records were merged.**
+   - **Survivor: `Yamanaka` id 874199** (active, supplier_rank 1). This is the one and only Yamanaka record — verified live in Odoo 2026-07-27, no movements lost in the merge.
+   - `id 867` **no longer exists.** Odoo's partner merge deletes the loser, so 867 is not archived — it is gone. Any doc or habit that still reaches for 867 will fail to resolve.
+   - ⚠️ Earlier versions of this file had this backwards (867 canonical, 874199 "the duplicate to avoid"). The merge went the other way. If you remember 867 as canonical, that memory is stale.
 
 2. **P00144 duplicate PO (2026-03-18, IMN, $12,875).**
    - Created in Odoo but never linked to a corresponding item on the IMN Monday board (1585501332). Discovered 2026-05-20 during a Monday cross-check of the 9 IMN open POs — P00144 was the only one without a matching Monday entry.
@@ -42,7 +43,7 @@ These are vendor names users may type that should map to existing canonical part
 | "Fifth Nutra" / "Fifth Nutrisupply" / "5th Nutra" / "FNS" | Fifth Nutrisupply (id 869) |
 | "Revolution" / "Revolution Print" / "Revolution Packaging" / "RPP" | Revolution Print & Packaging (id 868) |
 | "Nutraself" / "Nutra-Self" / "Nutra Self" / "NS" | Nutraself (id 574179) |
-| "Yamanaka" / "Yamanaka Industries" / "ヤマナカ" | Yamanaka ind Co LTD ヤマナカグループ (id 867) — **NOT** 874199 |
+| "Yamanaka" / "Yamanaka Industries" / "ヤマナカ" | `Yamanaka` (**id 874199**) — the merged survivor. id 867 no longer exists. |
 
 Maintain this list as new aliases emerge.
 
