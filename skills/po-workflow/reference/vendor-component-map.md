@@ -39,7 +39,7 @@ Same pattern as Inositol — IMN for assembly + their consumables, Fifth Nutra f
 | Component | Supplier | Notes |
 |---|---|---|
 | Tea blend ingredients + assembly labor + their consumables | **Custom Co-Pak** (id 866) | Subcontract assembler — IMN-style model. Tea blend ingredients are their cost, included in their invoice. |
-| Soilon biodegradable tea bags + strings + tags | **Yamanaka ind Co LTD** (id 867 — NOT 874199) | Japan-based. Bundled as one SKU "Soilon Tea Bag, String and Tag" in Odoo. |
+| Soilon biodegradable tea bags + strings + tags | **Yamanaka** (id 874199 — merged survivor; id 867 no longer exists) | Japan-based. Bundled as one SKU "Soilon Tea Bag, String and Tag" in Odoo. |
 | Tea envelopes | (TBD — unknown supplier as of 2026-05-15) | Listed in BOM but supplier not identified |
 | Outer boxes | (TBD) | Listed in BOM, supplier not identified |
 | Labels | **Revolution Print & Packaging** (id 868) | Same as supplements |
